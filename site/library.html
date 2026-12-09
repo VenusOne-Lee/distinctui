@@ -56,6 +56,7 @@ main{--t:148px}
     <span class="dui-eyebrow">Asset library</span>
     <h1 class="dui-h1">Pictures for your pages and <b>videos</b></h1>
     <p class="dui-lede">1,515 AI-made cut-outs and scenes: people, animals, food, objects, devices and vehicles, many of them South African. Search them, download one or a whole folder, or pull them from code and agents.</p>
+    <p class="dui-meta">Free for anything, no credit needed: every picture is dedicated to the public domain under <a class="dui-link" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>
     <div class="dui-actions"><a class="dui-btn" href="#browse">Browse the library</a><a class="dui-btn-ghost" href="#api">Use it from code</a></div>
   </div>
 
@@ -84,7 +85,7 @@ GET https://distinctui.com/api/assets/folders
 GET https://distinctui.com/api/assets/vehicles/minibus-taxi-white</code></pre>
       <p class="dui-body">Agents get the same through the distinctUI MCP server: <code>search_assets</code>, <code>get_asset</code> and <code>list_asset_folders</code>.</p>
       <pre class="dui-code"><code>claude mcp add --transport http distinctui https://distinctui.com/mcp</code></pre>
-      <p class="dui-meta">The whole index is one file too: <a class="dui-link" href="/library/library.json">library.json</a>. Cut-outs are WebP with a transparent background, up to 1,200 px.</p>
+      <p class="dui-meta">The whole index is one file too: <a class="dui-link" href="/library/library.json">library.json</a>. Cut-outs are WebP with a transparent background, up to 1,200 px. Every picture is <a class="dui-link" href="/library/LICENSE.txt">CC0 1.0</a>: use it for anything, no credit needed.</p>
     </section>
   </div>
 </main>
@@ -143,7 +144,7 @@ function open(x) {
   <div><span class="dui-eyebrow">${esc(nice(x.folder))}${x.cutout ? " · cut-out" : " · scene"}</span>
   <h2 class="dui-h3" id="d-name">${esc(nice(x.slug).replace(/^./, (c) => c.toUpperCase()))}</h2>
   ${x.description ? `<p class="dui-body">${esc(x.description)}</p>` : ""}
-  <p class="dui-meta">${x.w} × ${x.h} px · ${x.kb} KB · WebP</p>
+  <p class="dui-meta">${x.w} × ${x.h} px · ${x.kb} KB · WebP · CC0</p>
   <p class="dui-meta" style="margin-top:12px">Link</p><code id="d-url">${esc(url)}</code>
   <div class="dui-actions"><a class="dui-btn-sm" href="/library/files/${esc(id)}.webp" download="${esc(x.slug)}.webp">Download</a><button class="dui-btn-sm-ghost" type="button" id="d-copy">Copy link</button><button class="dui-btn-sm-ghost" type="button" id="d-close">Close</button></div></div>`;
   $("dlg").showModal();

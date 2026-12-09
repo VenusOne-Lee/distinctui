@@ -1,0 +1,15 @@
+The distinctUI asset library (the pictures in this folder and its files/ folder,
+served at https://distinctui.com/library/) is dedicated to the public domain under
+Creative Commons CC0 1.0 Universal.
+
+To the extent possible under law, the authors have waived all copyright and related
+or neighbouring rights to these pictures. You can copy, change, share and use them
+for anything, including commercial work, without asking and without credit.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+The pictures were made with AI image generation. They show invented people,
+places and things and were made without brand marks; check that any use fits the law
+where you are, as you would with any picture.
+
+The rest of this repository (code, CSS, skill) stays under the MIT licence in /LICENSE.
