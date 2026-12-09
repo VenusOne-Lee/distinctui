@@ -59,6 +59,7 @@ claude mcp add --transport http distinctui https://distinctui.com/mcp
 | `get_reference` | Any reference, such as `page-spec`, `voice` or `review` |
 | `check_page` | Checks HTML against the rules and says how to fix each finding |
 | `check_spec`, `compose_page` | Checks a [page spec](skills/distinctui/references/page-spec.md) and turns it into a finished page |
+| `search_assets`, `get_asset`, `list_asset_folders` | Searches the [asset library](#the-asset-library) and returns stable links |
 
 The checker and composer are plain JavaScript with no dependencies, so you can run them yourself too:
 
@@ -68,6 +69,20 @@ import { composePage } from "@distinctui/css/compose.js";
 
 const { ok, findings } = checkHTML(html);
 ```
+
+## The asset library
+
+[distinctui.com/library.html](https://distinctui.com/library.html) holds 1,515 AI-made pictures for pages and videos: transparent cut-outs of people, animals, food, objects, devices and vehicles, and some scenes, many of them South African. Browse and download them there, one at a time or a folder as a zip.
+
+Every picture has a stable link, `https://distinctui.com/library/files/<folder>/<name>.webp`, and a plain JSON API with no key:
+
+```
+GET https://distinctui.com/api/assets?q=minibus+taxi&cutout=true&limit=5
+GET https://distinctui.com/api/assets/folders
+GET https://distinctui.com/api/assets/vehicles/minibus-taxi-white
+```
+
+The search wants every word to match, and takes `folder`, `cutout` (true or false), `limit` (up to 100) and `offset`. The whole index is [`/library/library.json`](https://distinctui.com/library/library.json). The files live in `site/library/`.
 
 ## Use the CSS without Claude
 
