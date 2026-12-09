@@ -72,7 +72,7 @@ const { ok, findings } = checkHTML(html);
 
 ## The asset library
 
-[distinctui.com/library.html](https://distinctui.com/library.html) holds 1,515 AI-made pictures for pages and videos: transparent cut-outs of people, animals, food, objects, devices and vehicles, and some scenes, many of them South African. Browse and download them there, one at a time or a folder as a zip.
+[distinctui.com/library.html](https://distinctui.com/library.html) holds 1,515 AI-made pictures for pages and videos: transparent cut-outs of people, animals, food, objects, devices and vehicles, and some scenes, many of them South African. Browse and download them there, one at a time or a folder as a zip. The pictures are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): free for anything, no credit needed (the code stays MIT).
 
 Every picture has a stable link, `https://distinctui.com/library/files/<folder>/<name>.webp`, and a plain JSON API with no key:
 

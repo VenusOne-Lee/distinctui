@@ -1,6 +1,7 @@
 // The asset library: 1,515 AI-made pictures (cut-outs and scenes) for videos and pages.
 // The index lives at /library/library.json (built from site/library/), the files at
 // /library/files/<folder>/<slug>.webp. These links are stable: a picture keeps its id.
+// Every picture is CC0 1.0 (public domain): free for anything, no credit needed.
 // This module searches the index for the JSON API (/api/assets) and the MCP tools.
 
 let cache = null;
@@ -27,8 +28,10 @@ export async function loadLibrary(env, origin) {
 }
 
 // Adds the links, on the host that was asked (distinctui.com, or a preview).
+export const LICENSE = { name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/" };
+
 export function withLinks(item, origin) {
-  return { ...item, url: `${origin}/library/files/${item.id}.webp`, page: `${origin}/library.html#${encodeURIComponent(item.id)}` };
+  return { ...item, license: LICENSE.name, url: `${origin}/library/files/${item.id}.webp`, page: `${origin}/library.html#${encodeURIComponent(item.id)}` };
 }
 
 const words = (s) => String(s || "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
@@ -51,7 +54,7 @@ export function search(lib, { q = "", folder = "", cutout, limit = 24, offset = 
       return { i, score };
     }).filter(Boolean).sort((a, b) => b.score - a.score || a.i.id.localeCompare(b.i.id)).map((x) => x.i);
   }
-  return { total: hits.length, offset: off, limit: lim, items: hits.slice(off, off + lim) };
+  return { license: LICENSE, total: hits.length, offset: off, limit: lim, items: hits.slice(off, off + lim) };
 }
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS" };
@@ -69,7 +72,7 @@ export async function handleAssetsAPI(request, env) {
   const url = new URL(request.url);
   const lib = await loadLibrary(env, url.origin);
   const rest = url.pathname.replace(/^\/api\/assets\/?/, "").replace(/\/$/, "");
-  if (rest === "folders") return out({ folders: lib.folders });
+  if (rest === "folders") return out({ license: LICENSE, folders: lib.folders });
   if (rest) {
     const item = lib.items.find((i) => i.id === decodeURIComponent(rest).replace(/\.webp$/, ""));
     return item ? out(withLinks(item, url.origin)) : out({ error: `No asset called "${rest}". Search with /api/assets?q=...` }, 404);

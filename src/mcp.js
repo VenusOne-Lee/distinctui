@@ -18,7 +18,7 @@ const MAX_BODY = 1_000_000;
 
 const INSTRUCTIONS = `distinctUI is a light-only design system: black, white and four greys, Bricolage Grotesque, black pill buttons, light headings with one bold word, and colour only on the signature mark.
 To build a page: call get_rules once, then either write a page spec (get_reference "page-spec") and call compose_page, or adapt a template from list_templates and get_template. Always run check_page on the HTML you hand over and fix every error.
-For pictures, search_assets finds AI-made cut-outs and scenes (South African people, places, food, objects and more) with stable links you can use in pages and videos.
+For pictures, search_assets finds AI-made cut-outs and scenes (South African people, places, food, objects and more) with stable links you can use in pages and videos. They are CC0: free for anything, no credit needed.
 Links to the CSS: https://distinctui.com/assets/distinctui.css and https://distinctui.com/assets/distinctui.js.`;
 
 const str = (description, extra = {}) => ({ type: "string", description, ...extra });
@@ -112,7 +112,7 @@ export const TOOLS = [
   {
     name: "search_assets",
     title: "Search the asset library",
-    description: "Searches 1,515 AI-made pictures: transparent cut-outs (people, animals, food, objects, devices, vehicles, icons) and scenes, many of them South African. Every word must match. Returns each picture's id, size, whether it is a cut-out, and a stable WebP link. Call list_asset_folders for the folder names.",
+    description: "Searches 1,515 AI-made pictures: transparent cut-outs (people, animals, food, objects, devices, vehicles, icons) and scenes, many of them South African. Every word must match. Returns each picture's id, size, whether it is a cut-out, and a stable WebP link. All CC0 1.0: free for anything, no credit needed. Call list_asset_folders for the folder names.",
     inputSchema: { type: "object", properties: {
       query: str("Words to find, such as \"minibus taxi\" or \"braai\". Leave empty to list a folder."),
       folder: str("Only this folder, such as \"sa-food\"."),

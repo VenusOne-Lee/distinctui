@@ -74,3 +74,10 @@ test("MCP: search_assets, get_asset, list_asset_folders", async () => {
   assert.ok((await call("get_asset", { id: "nope/nothing" })).isError);
   assert.ok((await call("list_asset_folders")).structuredContent.folders.length > 20);
 });
+
+test("the library says CC0 in the API and on disk", async () => {
+  const body = await (await get("/api/assets?q=taxi&limit=1")).json();
+  assert.equal(body.license.name, "CC0 1.0");
+  assert.equal(body.items[0].license, "CC0 1.0");
+  assert.match(await readFile(new URL("../dist/library/LICENSE.txt", import.meta.url), "utf8"), /CC0 1\.0/);
+});
