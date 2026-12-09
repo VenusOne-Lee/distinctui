@@ -3,6 +3,7 @@
 // distinctUI+ demo (site/try): WordPress Playground fetches its zips cross-origin.
 // Other hosts (previews) are served as is.
 import { handleMCP } from "./mcp.js";
+import { handleAssetsAPI } from "./library.js";
 
 const HOME = "distinctui.com";
 const MOVED = new Set(["www.distinctui.com"]);
@@ -18,6 +19,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname === "/mcp" || url.pathname === "/mcp/") return handleMCP(request, env);
+    if (url.pathname === "/api/assets" || url.pathname.startsWith("/api/assets/")) return handleAssetsAPI(request, env);
     if (url.hostname === TRY && url.pathname === "/") {
       url.pathname = "/try/";
       return env.ASSETS.fetch(new Request(url, request));

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Library · distinctUI</title>
+<meta name="description" content="1,515 AI-made pictures for pages and videos: transparent cut-outs of people, animals, food, objects and vehicles, many of them South African. Search, download, or call them from a script or an agent.">
+<meta property="og:title" content="The distinctUI asset library">
+<meta property="og:description" content="1,515 AI-made cut-outs and scenes, many of them South African. Search them here, or from code and agents.">
+<meta property="og:image" content="https://distinctui.com/share-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
+<link rel="stylesheet" href="/assets/distinctui.css">
+<link rel="stylesheet" href="/site.css">
+<script src="/assets/distinctui.js" defer></script>
+<style>
+.lib-bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e5e5e5;padding:12px 0}
+.lib-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lib-row + .lib-row{margin-top:10px}
+.lib-row .dui-input{flex:1 1 260px;border-radius:999px}
+.lib-folders{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+.lib-folders button{flex:none}
+.lib-bar button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
+.lib-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px 0 8px}
+main{--t:148px}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,var(--t));gap:16px;justify-content:space-between}
+.lib-card{all:unset;cursor:pointer;width:var(--t);display:block;border-radius:16px}
+.lib-card:focus-visible{outline:2px solid #000;outline-offset:3px}
+.lib-img{width:var(--t);height:var(--t);border-radius:16px;background-color:#f5f5f5;background-repeat:no-repeat}
+.lib-card span{display:block;font-size:13px;line-height:1.3;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-card small{display:block;font-size:12px;color:#6b6b6b}
+.lib-more{display:flex;justify-content:center;padding:24px 0}
+.lib-dialog{max-width:min(860px,94vw);width:100%}
+.lib-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.lib-detail .lib-img{width:100%;height:auto;aspect-ratio:1}
+.lib-detail code{display:block;overflow-wrap:anywhere;font-size:13px;background:#f5f5f5;border-radius:12px;padding:10px 12px;margin:4px 0 12px}
+.lib-api pre{overflow-x:auto}
+@media (max-width:639px){main{--t:calc((100vw - 48px - 24px)/3)}.lib-grid{gap:12px}.lib-detail{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="dui-page">
+<a class="dui-skip" href="#main">Skip to content</a>
+<header class="dui-container dui-header">
+  <a class="dui-logo" href="/">distinctUI</a>
+  <nav class="dui-nav" aria-label="Main">
+    <span class="wide-nav"><a href="/#rules">Rules</a><a href="/components.html">Components</a><a href="/templates.html">Templates</a><a href="/work.html">At work</a><a href="/moments.html">Moments</a><a href="/swiftui.html">SwiftUI</a><a href="/library.html" aria-current="page">Library</a></span>
+    <a class="dui-btn-sm" href="https://github.com/VenusOne-Lee/distinctui">GitHub</a>
+  </nav>
+</header>
+<nav class="dui-container dui-subnav site-subnav" aria-label="Sections"><a href="/">Home</a><a href="/#rules">Rules</a><a href="/components.html">Components</a><a href="/templates.html">Templates</a><a href="/work.html">At work</a><a href="/moments.html">Moments</a><a href="/swiftui.html">SwiftUI</a><a href="/library.html" aria-current="page">Library</a></nav>
+
+<main id="main">
+  <div class="dui-container" style="display:flex;flex-direction:column;gap:16px;padding-top:32px;padding-bottom:16px">
+    <span class="dui-eyebrow">Asset library</span>
+    <h1 class="dui-h1">Pictures for your pages and <b>videos</b></h1>
+    <p class="dui-lede">1,515 AI-made cut-outs and scenes: people, animals, food, objects, devices and vehicles, many of them South African. Search them, download one or a whole folder, or pull them from code and agents.</p>
+    <div class="dui-actions"><a class="dui-btn" href="#browse">Browse the library</a><a class="dui-btn-ghost" href="#api">Use it from code</a></div>
+  </div>
+
+  <div class="lib-bar" id="browse"><div class="dui-container">
+    <div class="lib-row">
+      <input class="dui-input" type="search" id="q" placeholder="Search: minibus taxi, braai, laptop, gogo…" aria-label="Search the library">
+      <span class="lib-row" role="group" aria-label="Kind" id="kinds">
+        <button class="dui-btn-sm-ghost" type="button" data-k="" aria-pressed="true">All</button>
+        <button class="dui-btn-sm-ghost" type="button" data-k="1" aria-pressed="false">Cut-outs</button>
+        <button class="dui-btn-sm-ghost" type="button" data-k="0" aria-pressed="false">Scenes</button>
+      </span>
+    </div>
+    <div class="lib-row lib-folders" role="group" aria-label="Folder" id="folders"></div>
+  </div></div>
+
+  <div class="dui-container">
+    <div class="lib-meta"><span class="dui-meta" id="count" aria-live="polite">Loading the library…</span><a class="dui-link" id="zip" hidden>Download this folder</a></div>
+    <div class="lib-grid" id="grid"></div>
+    <div class="lib-more"><button class="dui-btn-sm" type="button" id="more" hidden>Show more</button></div>
+
+    <section class="dui-section lib-api" id="api" aria-labelledby="api-h">
+      <h2 id="api-h" class="dui-h2">Use it from <b>code</b></h2>
+      <p class="dui-body">Every picture has a stable link that won't change: <code>https://distinctui.com/library/files/&lt;folder&gt;/&lt;name&gt;.webp</code>. Search them with a plain GET, no key needed.</p>
+      <pre class="dui-code"><code>GET https://distinctui.com/api/assets?q=minibus+taxi&amp;cutout=true&amp;limit=5
+GET https://distinctui.com/api/assets/folders
+GET https://distinctui.com/api/assets/vehicles/minibus-taxi-white</code></pre>
+      <p class="dui-body">Agents get the same through the distinctUI MCP server: <code>search_assets</code>, <code>get_asset</code> and <code>list_asset_folders</code>.</p>
+      <pre class="dui-code"><code>claude mcp add --transport http distinctui https://distinctui.com/mcp</code></pre>
+      <p class="dui-meta">The whole index is one file too: <a class="dui-link" href="/library/library.json">library.json</a>. Cut-outs are WebP with a transparent background, up to 1,200 px.</p>
+    </section>
+  </div>
+</main>
+
+<dialog class="dui-dialog lib-dialog" id="dlg" aria-labelledby="d-name"><div class="lib-detail" id="detail"></div></dialog>
+
+<footer class="dui-container dui-footer">
+  <span><b>distinctUI</b> distinctui.com</span>
+  <span>The system behind Version One. MIT licence.</span>
+  <nav aria-label="More"><a href="/">Home</a><a href="/#rules">Rules</a><a href="/components.html">Components</a><a href="/templates.html">Templates</a><a href="/work.html">At work</a><a href="/moments.html">Moments</a><a href="/swiftui.html">SwiftUI</a><a href="/library.html">Library</a><a href="https://github.com/VenusOne-Lee/distinctui">GitHub</a><a href="https://www.npmjs.com/package/@distinctui/css">npm</a><a href="https://versionone.co.za">Version One</a></nav>
+</footer>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nice = (s) => s.replace(/-/g, " ");
+const PAGE = 168;
+let L, items = [], list = [], shown = 0, st = { q: "", folder: "", k: "" };
+
+const probe = document.createElement("span");
+probe.className = "lib-img";
+probe.style.cssText = "position:absolute;visibility:hidden;height:0";
+$("grid").before(probe);
+const tile = () => probe.getBoundingClientRect().width || 148;
+function bg(it, size) {
+  const [cols, rows] = L.sheets[it.sheet], C = L.cell, s = size / C;
+  return `background-image:url(/library/sheets/${String(it.sheet).padStart(2, "0")}.webp);background-size:${cols * C * s}px ${rows * C * s}px;background-position:${-(it.i % cols) * C * s}px ${-Math.floor(it.i / cols) * C * s}px`;
+}
+function folders() {
+  const n = {};
+  items.forEach((x) => { n[x.folder] = (n[x.folder] || 0) + 1; });
+  $("folders").innerHTML = `<button class="dui-btn-sm-ghost" type="button" data-f="" aria-pressed="${!st.folder}">All folders</button>` +
+    Object.keys(n).sort().map((f) => `<button class="dui-btn-sm-ghost" type="button" data-f="${esc(f)}" aria-pressed="${st.folder === f}">${esc(nice(f))} ${n[f]}</button>`).join("");
+  const z = $("zip");
+  z.hidden = !st.folder;
+  if (st.folder) { z.href = `/library/zips/${encodeURIComponent(st.folder)}.zip`; z.textContent = `Download ${nice(st.folder)} (zip)`; }
+}
+function filter() {
+  const w = st.q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  list = items.filter((x) => (!st.folder || x.folder === st.folder) && (st.k === "" || String(x.cutout) === st.k) &&
+    w.every((t) => x.hay.includes(t)));
+  shown = 0; $("grid").innerHTML = ""; more();
+}
+function more() {
+  const t = tile(), next = list.slice(shown, shown + PAGE);
+  $("grid").insertAdjacentHTML("beforeend", next.map((x, k) =>
+    `<button class="lib-card" type="button" data-n="${shown + k}"><span class="lib-img" style="${bg(x, t)}"></span><span>${esc(nice(x.slug))}</span><small>${esc(nice(x.folder))}</small></button>`).join(""));
+  shown += next.length;
+  $("count").textContent = list.length ? `${list.length.toLocaleString()} picture${list.length === 1 ? "" : "s"}` : "Nothing matches that. Try a broader word, or All folders.";
+  $("more").hidden = shown >= list.length;
+}
+function open(x) {
+  const id = `${x.folder}/${x.slug}`, url = `${location.origin}/library/files/${id}.webp`;
+  $("detail").innerHTML = `<span class="lib-img" id="big" role="img" aria-label="${esc(x.description || nice(x.slug))}"></span>
+  <div><span class="dui-eyebrow">${esc(nice(x.folder))}${x.cutout ? " · cut-out" : " · scene"}</span>
+  <h2 class="dui-h3" id="d-name">${esc(nice(x.slug).replace(/^./, (c) => c.toUpperCase()))}</h2>
+  ${x.description ? `<p class="dui-body">${esc(x.description)}</p>` : ""}
+  <p class="dui-meta">${x.w} × ${x.h} px · ${x.kb} KB · WebP</p>
+  <p class="dui-meta" style="margin-top:12px">Link</p><code id="d-url">${esc(url)}</code>
+  <div class="dui-actions"><a class="dui-btn-sm" href="/library/files/${esc(id)}.webp" download="${esc(x.slug)}.webp">Download</a><button class="dui-btn-sm-ghost" type="button" id="d-copy">Copy link</button><button class="dui-btn-sm-ghost" type="button" id="d-close">Close</button></div></div>`;
+  $("dlg").showModal();
+  $("big").setAttribute("style", bg(x, $("big").clientWidth));
+  history.replaceState(null, "", `#${encodeURIComponent(id)}`);
+  $("d-copy").onclick = async () => { try { await navigator.clipboard.writeText(url); $("d-copy").textContent = "Copied"; } catch { $("d-copy").textContent = "Select the link above"; } };
+  $("d-close").onclick = () => $("dlg").close();
+}
+$("dlg").addEventListener("close", () => history.replaceState(null, "", location.pathname));
+$("dlg").addEventListener("click", (e) => { if (e.target === $("dlg")) $("dlg").close(); });
+$("grid").addEventListener("click", (e) => { const c = e.target.closest(".lib-card"); if (c) open(list[+c.dataset.n]); });
+$("folders").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.folder = b.dataset.f; folders(); filter(); });
+$("kinds").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.k = b.dataset.k; for (const x of $("kinds").children) x.setAttribute("aria-pressed", x === b); filter(); });
+let tm; $("q").addEventListener("input", (e) => { clearTimeout(tm); tm = setTimeout(() => { st.q = e.target.value; filter(); }, 150); });
+$("more").addEventListener("click", more);
+let lastT = 0;
+const ro = new ResizeObserver(() => {
+  if (!L) return;
+  const t = tile();
+  if (Math.abs(t - lastT) < 1) return;
+  lastT = t;
+  for (const c of $("grid").querySelectorAll(".lib-card")) c.firstElementChild.setAttribute("style", bg(list[+c.dataset.n], t));
+});
+ro.observe($("grid"));
+fetch("/library/library.json").then((r) => r.json()).then((d) => {
+  L = d;
+  items = d.items.map(([folder, slug, description, tags, cutout, w, h, kb, sheet, i]) =>
+    ({ folder, slug, description, cutout, w, h, kb, sheet, i, hay: `${slug} ${description} ${tags} ${folder}`.toLowerCase().replace(/-/g, " ") }));
+  folders(); filter(); lastT = tile();
+  const id = decodeURIComponent(location.hash.slice(1));
+  const hit = id && items.find((x) => `${x.folder}/${x.slug}` === id);
+  if (hit) open(hit);
+}).catch(() => { $("count").textContent = "The library didn't load. Refresh the page to try again."; });
+}
+</script>
+</body>
+</html>

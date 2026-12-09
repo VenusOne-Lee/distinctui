@@ -133,3 +133,10 @@ cpSync("dist/distinctui-wordpress.zip", "dist/try/distinctui-wordpress.zip");
 cpSync(".build/distinctui-plus.zip", "dist/try/distinctui-plus.zip");
 
 console.log(`Built dist/ (${templates.length} templates with the site bar, moments bundle, WordPress theme zip with ${themeFiles} files)`);
+
+// The asset library: one zip per folder, so people can take a whole set at once.
+// (The whole library is too big for one file on the host.)
+mkdirSync("dist/library/zips", { recursive: true });
+for (const folder of readdirSync("site/library/files")) {
+  zipDir(`site/library/files/${folder}`, `dist/library/zips/${folder}.zip`, folder);
+}

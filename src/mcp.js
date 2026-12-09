@@ -12,11 +12,13 @@ import { checkHTML, checkSpec } from "../skills/distinctui/assets/check.js";
 import { composePage, LAYOUTS } from "../skills/distinctui/assets/compose.js";
 
 export const SERVER = { name: "distinctui", title: "distinctUI", version: rules.version };
+import { loadLibrary, search, withLinks } from "./library.js";
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const MAX_BODY = 1_000_000;
 
 const INSTRUCTIONS = `distinctUI is a light-only design system: black, white and four greys, Bricolage Grotesque, black pill buttons, light headings with one bold word, and colour only on the signature mark.
 To build a page: call get_rules once, then either write a page spec (get_reference "page-spec") and call compose_page, or adapt a template from list_templates and get_template. Always run check_page on the HTML you hand over and fix every error.
+For pictures, search_assets finds AI-made cut-outs and scenes (South African people, places, food, objects and more) with stable links you can use in pages and videos.
 Links to the CSS: https://distinctui.com/assets/distinctui.css and https://distinctui.com/assets/distinctui.js.`;
 
 const str = (description, extra = {}) => ({ type: "string", description, ...extra });
@@ -107,6 +109,33 @@ export const TOOLS = [
     inputSchema: { type: "object", properties: { spec: { type: "object", description: "The page spec." } }, required: ["spec"] },
     annotations: ro,
   },
+  {
+    name: "search_assets",
+    title: "Search the asset library",
+    description: "Searches 1,515 AI-made pictures: transparent cut-outs (people, animals, food, objects, devices, vehicles, icons) and scenes, many of them South African. Every word must match. Returns each picture's id, size, whether it is a cut-out, and a stable WebP link. Call list_asset_folders for the folder names.",
+    inputSchema: { type: "object", properties: {
+      query: str("Words to find, such as \"minibus taxi\" or \"braai\". Leave empty to list a folder."),
+      folder: str("Only this folder, such as \"sa-food\"."),
+      cutout: { type: "boolean", description: "true for transparent cut-outs only, false for scenes only." },
+      limit: { type: "integer", description: "How many, 1 to 100. Default 24." },
+      offset: { type: "integer", description: "Skip this many, for the next page." },
+    } },
+    annotations: ro,
+  },
+  {
+    name: "get_asset",
+    title: "Get one asset",
+    description: "One picture from the asset library by its id (folder/slug, such as \"vehicles/minibus-taxi-white\"), with its stable link.",
+    inputSchema: { type: "object", properties: { id: str("The id from search_assets.") }, required: ["id"] },
+    annotations: ro,
+  },
+  {
+    name: "list_asset_folders",
+    title: "List the asset folders",
+    description: "The asset library's folders and how many pictures each holds.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: ro,
+  },
 ];
 
 // ---- reading the skill through ASSETS ----
@@ -149,6 +178,20 @@ function summarise(r, what) {
 
 export async function callTool(name, args = {}, env, origin) {
   switch (name) {
+    case "search_assets": {
+      const lib = await loadLibrary(env, origin);
+      const r = search(lib, { q: args.query || "", folder: args.folder || "", cutout: args.cutout, limit: args.limit, offset: args.offset });
+      const items = r.items.map((i) => withLinks(i, origin));
+      const lines = items.map((i) => `- ${i.id}${i.cutout ? " (cut-out)" : ""} ${i.width}x${i.height}: ${i.url}`);
+      return json({ ...r, items }, r.total ? `${r.total} picture${r.total === 1 ? "" : "s"}, showing ${r.offset + 1} to ${r.offset + items.length}.\n${lines.join("\n")}` : "No pictures match. Try fewer or broader words.");
+    }
+    case "get_asset": {
+      const lib = await loadLibrary(env, origin);
+      const item = lib.items.find((i) => i.id === String(args.id || "").replace(/\.webp$/, ""));
+      return item ? json(withLinks(item, origin)) : fail(`No asset with the id "${args.id}". Use search_assets to find one.`);
+    }
+    case "list_asset_folders":
+      return json({ folders: (await loadLibrary(env, origin)).folders });
     case "get_rules": {
       const out = {
         version: rules.version,
